@@ -45,11 +45,11 @@
                 <div class="stat-card">
                     <div class="flex items-start justify-between gap-3">
                         <p class="text-xs font-medium text-muted">{{ $stat['label'] }}</p>
-                        <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-line bg-surface-2 text-muted">
+                        <span class="stat-icon">
                             <x-icon :name="$stat['icon']" class="h-4 w-4" />
                         </span>
                     </div>
-                    <p class="mt-3 text-[26px] leading-none font-semibold tracking-tight text-ink">{{ $stat['value'] }}</p>
+                    <p class="stat-value mt-3 text-[26px] leading-none font-semibold tracking-tight text-ink" data-count="{{ $stat['value'] }}">{{ $stat['value'] }}</p>
                     <p class="mt-2.5 text-[11px] text-faint">{{ $stat['caption'] }}</p>
                 </div>
             @endforeach

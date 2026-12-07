@@ -63,6 +63,46 @@ Alpine.data('shell', () => ({
     },
 }));
 
+const animateCounters = () => {
+    const counters = document.querySelectorAll('[data-count]');
+
+    if (!counters.length || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        return;
+    }
+
+    counters.forEach((element) => {
+        const raw = element.dataset.count;
+        const target = Number(raw);
+
+        if (!Number.isFinite(target)) {
+            return;
+        }
+
+        const decimals = raw.includes('.') ? Math.min(2, raw.split('.')[1].length) : 0;
+        const formatter = new Intl.NumberFormat('en-US', {
+            minimumFractionDigits: decimals,
+            maximumFractionDigits: decimals,
+        });
+        const duration = 900;
+        const start = performance.now();
+
+        const tick = (now) => {
+            const progress = Math.min((now - start) / duration, 1);
+            const eased = 1 - Math.pow(1 - progress, 3);
+
+            element.textContent = formatter.format(target * eased);
+
+            if (progress < 1) {
+                requestAnimationFrame(tick);
+            }
+        };
+
+        requestAnimationFrame(tick);
+    });
+};
+
+animateCounters();
+
 Alpine.start();
 
 window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {

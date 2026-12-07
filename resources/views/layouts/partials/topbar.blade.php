@@ -68,7 +68,7 @@
             </form>
         @endif
 
-        <button type="button" class="icon-btn" @click="$store.theme.toggle()" aria-label="Toggle theme" title="Toggle theme">
+        <button type="button" class="icon-btn theme-toggle" @click="$store.theme.toggle()" aria-label="Toggle theme" title="Toggle theme">
             <span class="dark:hidden"><x-icon name="moon" class="h-[18px] w-[18px]" /></span>
             <span class="hidden dark:block"><x-icon name="sun" class="h-[18px] w-[18px]" /></span>
         </button>
@@ -77,13 +77,27 @@
             <button type="button" class="icon-btn relative" @click="open = !open" aria-label="Notifications" :aria-expanded="open">
                 <x-icon name="bell" class="h-[18px] w-[18px]" />
                 @if (($notificationCount ?? 0) > 0)
-                    <span class="absolute top-1.5 right-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-accent px-1 text-[9px] font-semibold text-white">
-                        {{ $notificationCount > 9 ? '9+' : $notificationCount }}
+                    <span class="absolute top-1 right-1 flex h-4 w-4">
+                        <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-40"></span>
+                        <span class="relative inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-accent px-1 text-[9px] font-semibold text-white">
+                            {{ $notificationCount > 9 ? '9+' : $notificationCount }}
+                        </span>
                     </span>
                 @endif
             </button>
 
-            <div x-show="open" x-cloak x-transition.opacity.duration.150ms class="dropdown-panel w-[19rem]" role="menu">
+            <div
+                x-show="open"
+                x-cloak
+                x-transition:enter="transition ease-out duration-150"
+                x-transition:enter-start="opacity-0 -translate-y-1 scale-95"
+                x-transition:enter-end="opacity-100 translate-y-0 scale-100"
+                x-transition:leave="transition ease-in duration-100"
+                x-transition:leave-start="opacity-100 scale-100"
+                x-transition:leave-end="opacity-0 scale-95"
+                class="dropdown-panel w-[19rem]"
+                role="menu"
+            >
                 <div class="flex items-center justify-between border-b border-line px-4 py-3">
                     <p class="text-xs font-semibold text-ink">Notifications</p>
                     @if (($notificationCount ?? 0) > 0)
@@ -126,10 +140,21 @@
                     <span class="block max-w-[8.5rem] truncate text-xs font-medium text-ink">{{ $user->name }}</span>
                     <span class="block text-[10px] text-faint">{{ $user->displayRole() }}</span>
                 </span>
-                <x-icon name="chevron-down" class="hidden h-3.5 w-3.5 text-faint lg:block" />
+                <x-icon name="chevron-down" class="hidden h-3.5 w-3.5 text-faint transition-transform duration-200 lg:block" ::class="open ? 'rotate-180' : ''" />
             </button>
 
-            <div x-show="open" x-cloak x-transition.opacity.duration.150ms class="dropdown-panel w-60" role="menu">
+            <div
+                x-show="open"
+                x-cloak
+                x-transition:enter="transition ease-out duration-150"
+                x-transition:enter-start="opacity-0 -translate-y-1 scale-95"
+                x-transition:enter-end="opacity-100 translate-y-0 scale-100"
+                x-transition:leave="transition ease-in duration-100"
+                x-transition:leave-start="opacity-100 scale-100"
+                x-transition:leave-end="opacity-0 scale-95"
+                class="dropdown-panel w-60"
+                role="menu"
+            >
                 <div class="border-b border-line px-4 py-3">
                     <p class="truncate text-xs font-semibold text-ink">{{ $user->name }}</p>
                     <p class="mt-0.5 truncate text-[11px] text-muted">{{ $user->email }}</p>

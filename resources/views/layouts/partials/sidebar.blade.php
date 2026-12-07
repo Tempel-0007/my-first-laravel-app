@@ -97,7 +97,8 @@
         @foreach ($items as $item)
             <a
                 href="{{ $item['url'] }}"
-                class="nav-link group {{ $item['active'] ? 'nav-link-active' : '' }}"
+                class="nav-link nav-anim group {{ $item['active'] ? 'nav-link-active' : '' }}"
+                style="animation-delay: {{ 80 + $loop->index * 40 }}ms"
                 :class="collapsed ? 'lg:justify-center lg:px-0' : ''"
                 @if ($item['active']) aria-current="page" @endif
             >

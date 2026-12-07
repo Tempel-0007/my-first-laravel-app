@@ -23,6 +23,8 @@
     <div class="grid min-h-screen lg:grid-cols-[1.05fr_1fr]">
         <aside class="relative hidden flex-col justify-between overflow-hidden bg-[#101216] p-10 text-white lg:flex xl:p-14">
             <div class="absolute inset-0 opacity-[0.35]" style="background-image: radial-gradient(circle at 20% 0%, #2c3350 0%, transparent 45%), radial-gradient(circle at 85% 85%, #232a3f 0%, transparent 50%);"></div>
+            <div class="auth-orb auth-orb-a"></div>
+            <div class="auth-orb auth-orb-b"></div>
 
             <div class="relative">
                 <div class="flex items-center gap-2.5">
@@ -65,7 +67,7 @@
             </div>
         </aside>
 
-        <main class="flex items-center justify-center px-5 py-12 sm:px-10">
+        <main class="page-enter flex items-center justify-center px-5 py-12 sm:px-10">
             @yield('content')
         </main>
     </div>

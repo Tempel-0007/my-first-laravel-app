@@ -10,7 +10,7 @@
 >
     <div class="absolute inset-0 bg-black/45 backdrop-blur-[2px]" @click="$store.confirmDialog.close()"></div>
 
-    <div class="relative w-full max-w-sm rounded-xl border border-line bg-surface p-5 shadow-xl" @keydown.escape.window="$store.confirmDialog.close()">
+    <div class="dialog-panel relative w-full max-w-sm rounded-xl border border-line bg-surface p-5 shadow-xl" @keydown.escape.window="$store.confirmDialog.close()">
         <div class="flex items-start gap-3">
             <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-danger-soft text-danger">
                 <x-icon name="alert-triangle" class="h-[18px] w-[18px]" />

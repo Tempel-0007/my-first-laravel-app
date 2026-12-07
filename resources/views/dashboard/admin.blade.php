@@ -54,12 +54,12 @@
             <div class="stat-card">
                 <div class="flex items-start justify-between gap-3">
                     <p class="text-xs font-medium text-muted">{{ $stat['label'] }}</p>
-                    <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-line bg-surface-2 text-muted">
+                    <span class="stat-icon">
                         <x-icon :name="$stat['icon']" class="h-4 w-4" />
                     </span>
                 </div>
 
-                <p class="mt-3 text-[26px] leading-none font-semibold tracking-tight text-ink">{{ number_format($stat['value']) }}</p>
+                <p class="stat-value mt-3 text-[26px] leading-none font-semibold tracking-tight text-ink" data-count="{{ $stat['value'] }}">{{ number_format($stat['value']) }}</p>
 
                 <div class="mt-2.5 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[11px]">
                     @if ($stat['change'] !== null && $stat['change'] !== 0)
@@ -119,11 +119,11 @@
                                 />
                             @endforeach
 
-                            <path d="{{ $areaPath }}" fill="url(#growthGradient)" />
-                            <polyline points="{{ $linePoints }}" fill="none" stroke="var(--app-accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                            <path d="{{ $areaPath }}" class="chart-area" fill="url(#growthGradient)" />
+                            <polyline points="{{ $linePoints }}" class="chart-line" pathLength="1" fill="none" stroke="var(--app-accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
 
-                            @foreach ($points as $point)
-                                <g>
+                            @foreach ($points as $index => $point)
+                                <g class="chart-dot" style="--i: {{ $index }}">
                                     <circle cx="{{ round($point['x'], 1) }}" cy="{{ round($point['y'], 1) }}" r="3.5" fill="var(--app-surface)" stroke="var(--app-accent)" stroke-width="2" />
                                     <title>{{ $point['label'] }}: {{ $point['value'] }} employees</title>
                                 </g>
@@ -158,8 +158,8 @@
                         </div>
                         <div class="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-surface-2">
                             <div
-                                class="h-full rounded-full bg-accent/80"
-                                style="width: {{ max(3, round($department->employees_count / $distributionMax * 100)) }}%"
+                                class="bar-fill"
+                                style="width: {{ max(3, round($department->employees_count / $distributionMax * 100)) }}%; animation-delay: {{ 180 + $loop->index * 70 }}ms"
                             ></div>
                         </div>
                     </div>

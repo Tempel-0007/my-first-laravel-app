@@ -136,7 +136,7 @@
     }
 
     .btn {
-        @apply inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-transparent px-3.5 py-2 text-sm font-medium whitespace-nowrap transition duration-150 focus-visible:ring-2 focus-visible:ring-accent/40 focus-visible:ring-offset-2 focus-visible:ring-offset-canvas focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50;
+        @apply inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-transparent px-3.5 py-2 text-sm font-medium whitespace-nowrap transition duration-150 focus-visible:ring-2 focus-visible:ring-accent/40 focus-visible:ring-offset-2 focus-visible:ring-offset-canvas focus-visible:outline-none active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50;
     }
 
     .btn-primary {
@@ -224,11 +224,77 @@
     }
 
     .table tbody tr {
-        @apply transition-colors duration-100 hover:bg-surface-2/60;
+        @apply transition-colors duration-150 ease-out hover:bg-surface-2/60;
+        animation: row-rise 0.4s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    }
+
+    .table tbody tr:nth-child(1) {
+        animation-delay: 60ms;
+    }
+
+    .table tbody tr:nth-child(2) {
+        animation-delay: 100ms;
+    }
+
+    .table tbody tr:nth-child(3) {
+        animation-delay: 140ms;
+    }
+
+    .table tbody tr:nth-child(4) {
+        animation-delay: 180ms;
+    }
+
+    .table tbody tr:nth-child(5) {
+        animation-delay: 220ms;
+    }
+
+    .table tbody tr:nth-child(6) {
+        animation-delay: 260ms;
+    }
+
+    .table tbody tr:nth-child(7) {
+        animation-delay: 300ms;
+    }
+
+    .table tbody tr:nth-child(n + 8) {
+        animation-delay: 330ms;
+    }
+
+    .table tbody td:first-child {
+        transition: box-shadow 0.18s ease-out;
+    }
+
+    .table tbody tr:hover td:first-child {
+        box-shadow: inset 2px 0 0 var(--app-accent);
+    }
+
+    .card dl > div {
+        @apply transition-colors duration-150 ease-out hover:bg-surface-2/50;
+        animation: row-rise 0.4s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    }
+
+    .card dl > div:nth-child(2) {
+        animation-delay: 60ms;
+    }
+
+    .card dl > div:nth-child(3) {
+        animation-delay: 110ms;
+    }
+
+    .card dl > div:nth-child(4) {
+        animation-delay: 160ms;
+    }
+
+    .card dl > div:nth-child(5) {
+        animation-delay: 210ms;
+    }
+
+    .card dl > div:nth-child(n + 6) {
+        animation-delay: 250ms;
     }
 
     .nav-link {
-        @apply flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-muted transition-colors duration-150 hover:bg-surface-2 hover:text-ink;
+        @apply relative flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-muted transition-colors duration-150 hover:bg-surface-2 hover:text-ink;
     }
 
     .nav-link-active {
@@ -236,7 +302,11 @@
     }
 
     .nav-icon {
-        @apply h-[18px] w-[18px] shrink-0 text-faint transition-colors group-hover:text-ink;
+        @apply h-[18px] w-[18px] shrink-0 text-faint transition duration-200 ease-out group-hover:text-ink;
+    }
+
+    .nav-link:hover .nav-icon {
+        transform: translateX(1px) scale(1.06);
     }
 
     .nav-link-active .nav-icon {
@@ -244,14 +314,191 @@
     }
 
     .stat-card {
-        @apply rounded-xl border border-line bg-surface p-5 shadow-xs transition-shadow duration-200 hover:shadow-sm;
+        @apply rounded-xl border border-line bg-surface p-5 shadow-xs transition duration-300 ease-out hover:-translate-y-1 hover:border-line-strong hover:shadow-md;
+    }
+
+    .stat-icon {
+        @apply flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-line bg-surface-2 text-muted transition duration-300 ease-out;
+    }
+
+    .stat-card:hover .stat-icon {
+        @apply border-accent/30 bg-accent-soft text-accent;
+        transform: translateY(-2px) rotate(-4deg) scale(1.04);
+    }
+
+    .stat-value {
+        font-variant-numeric: tabular-nums;
+    }
+
+    .page-enter > * {
+        animation: page-rise 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .page-enter > *:nth-child(2) {
+        animation-delay: 70ms;
+    }
+
+    .page-enter > *:nth-child(3) {
+        animation-delay: 140ms;
+    }
+
+    .page-enter > *:nth-child(4) {
+        animation-delay: 210ms;
+    }
+
+    .page-enter > *:nth-child(5) {
+        animation-delay: 280ms;
+    }
+
+    .page-enter > *:nth-child(n + 6) {
+        animation-delay: 350ms;
+    }
+
+    .nav-anim {
+        animation: nav-slide 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .nav-link-active::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 0;
+        height: 18px;
+        width: 2px;
+        margin-top: -9px;
+        border-radius: 9999px;
+        background: var(--app-accent);
+    }
+
+    .chart-line {
+        stroke-dasharray: 1;
+        stroke-dashoffset: 1;
+        animation: line-draw 1.6s 0.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .chart-area {
+        opacity: 0;
+        animation: area-fade 0.8s 0.7s ease-out forwards;
+    }
+
+    .chart-dot {
+        opacity: 0;
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: dot-pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        animation-delay: calc(850ms + var(--i, 0) * 80ms);
+    }
+
+    .bar-fill {
+        @apply h-full rounded-full;
+        background: linear-gradient(90deg, color-mix(in oklab, var(--app-accent) 55%, transparent), var(--app-accent));
+        transform-origin: left center;
+        animation: bar-grow 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .theme-toggle svg {
+        transition: transform 0.35s ease;
+    }
+
+    .theme-toggle:hover svg {
+        transform: rotate(15deg) scale(1.05);
+    }
+
+    .auth-orb {
+        position: absolute;
+        border-radius: 9999px;
+        pointer-events: none;
+        filter: blur(90px);
+        opacity: 0.55;
+        animation: orb-drift 16s ease-in-out infinite alternate;
+    }
+
+    .auth-orb-a {
+        top: -8rem;
+        left: -6rem;
+        height: 26rem;
+        width: 26rem;
+        background: radial-gradient(circle, rgb(79 91 213 / 0.5), transparent 70%);
+    }
+
+    .auth-orb-b {
+        right: -8rem;
+        bottom: -10rem;
+        height: 30rem;
+        width: 30rem;
+        background: radial-gradient(circle, rgb(23 92 211 / 0.35), transparent 70%);
+        animation-delay: -7s;
+    }
+
+    .dialog-panel {
+        animation: dialog-in 0.18s ease-out both;
+    }
+
+    .toast-progress {
+        animation-name: toast-progress;
+        animation-timing-function: linear;
+        animation-fill-mode: forwards;
+        transform-origin: left center;
     }
 
     @media (prefers-reduced-motion: reduce) {
-        .chart-card,
-        .chart-card:hover {
-            transform: none;
+        .page-enter > *,
+        .table tbody tr,
+        .card dl > div,
+        .nav-anim,
+        .chart-line,
+        .chart-area,
+        .chart-dot,
+        .bar-fill,
+        .auth-orb,
+        .dialog-panel,
+        .toast-progress {
+            animation: none !important;
+        }
+
+        .chart-line {
+            stroke-dashoffset: 0;
+        }
+
+        .table tbody tr:hover td:first-child {
+            box-shadow: none;
+        }
+
+        .table tbody tr,
+        .card dl > div {
             transition: none;
+        }
+
+        .chart-area,
+        .chart-dot {
+            opacity: 1;
+        }
+
+        .bar-fill,
+        .stat-card:hover .stat-icon {
+            transform: none;
+        }
+
+        .stat-card:hover,
+        .chart-card:hover {
+            translate: none;
+        }
+
+        .btn:active {
+            scale: 1;
+        }
+
+        .stat-card,
+        .stat-icon,
+        .chart-card,
+        .btn,
+        .nav-link,
+        .nav-icon {
+            transition: none;
+        }
+
+        .nav-link:hover .nav-icon {
+            transform: none;
         }
     }
 
@@ -272,7 +519,7 @@
     }
 
     .dropdown-panel {
-        @apply absolute right-0 z-40 mt-2 w-72 overflow-hidden rounded-xl border border-line bg-surface shadow-lg;
+        @apply absolute right-0 z-40 mt-2 w-72 origin-top-right overflow-hidden rounded-xl border border-line bg-surface shadow-lg;
     }
 
     .empty-state {
@@ -281,5 +528,99 @@
 
     .empty-state-icon {
         @apply mb-4 flex h-11 w-11 items-center justify-center rounded-xl border border-line bg-surface-2 text-faint;
+    }
+}
+
+@keyframes page-rise {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes row-rise {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes nav-slide {
+    from {
+        opacity: 0;
+        transform: translateX(-8px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes line-draw {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+@keyframes area-fade {
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes dot-pop {
+    from {
+        opacity: 0;
+        transform: scale(0.4);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes bar-grow {
+    from {
+        transform: scaleX(0);
+    }
+    to {
+        transform: scaleX(1);
+    }
+}
+
+@keyframes dialog-in {
+    from {
+        opacity: 0;
+        transform: translateY(6px) scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes orb-drift {
+    from {
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+    to {
+        transform: translate3d(30px, 40px, 0) scale(1.12);
+    }
+}
+
+@keyframes toast-progress {
+    from {
+        transform: scaleX(1);
+    }
+    to {
+        transform: scaleX(0);
     }
 }
