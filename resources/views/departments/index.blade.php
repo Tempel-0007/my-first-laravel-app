@@ -96,9 +96,10 @@
                                 <form
                                     method="POST"
                                     action="{{ route('departments.destroy', $department) }}"
+                                    data-department-name="{{ $department->name }}"
                                     @submit.prevent="$store.confirmDialog.ask($el, {
                                         title: 'Delete department?',
-                                        message: 'This will permanently delete {{ $department->name }}.',
+                                        message: 'This will permanently delete ' + $el.dataset.departmentName + '.',
                                         confirmLabel: 'Delete department',
                                     })"
                                 >

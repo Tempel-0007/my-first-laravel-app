@@ -157,9 +157,10 @@
                                         <form
                                             method="POST"
                                             action="{{ route('attendance.destroy', $record) }}"
+                                            data-record-label="{{ $record->employee->full_name }} on {{ $record->date->format('M j, Y') }}"
                                             @submit.prevent="$store.confirmDialog.ask($el, {
                                                 title: 'Delete attendance record?',
-                                                message: 'This will remove the attendance record for {{ $record->employee->full_name }} on {{ $record->date->format('M j, Y') }}.',
+                                                message: 'This will remove the attendance record for ' + $el.dataset.recordLabel + '.',
                                                 confirmLabel: 'Delete record',
                                             })"
                                         >

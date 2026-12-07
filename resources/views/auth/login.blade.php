@@ -15,6 +15,13 @@
         <h1 class="mt-1.5 text-2xl font-semibold tracking-tight text-ink">Sign in to your workspace</h1>
         <p class="mt-2 text-sm text-muted">Use the credentials provided by your HR team.</p>
 
+        @if (session('error'))
+            <div class="mt-6 flex items-start gap-2.5 rounded-lg border border-danger/30 bg-danger-soft/60 p-3 text-xs leading-5 text-danger" role="alert">
+                <x-icon name="alert-triangle" class="mt-0.5 h-4 w-4 shrink-0" />
+                {{ session('error') }}
+            </div>
+        @endif
+
         <form
             method="POST"
             action="{{ route('login.store') }}"

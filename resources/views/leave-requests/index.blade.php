@@ -137,9 +137,10 @@
                                             <form
                                                 method="POST"
                                                 action="{{ route('leaves.reject', $leave) }}"
+                                                data-employee-name="{{ $leave->employee->full_name }}"
                                                 @submit.prevent="$store.confirmDialog.ask($el, {
                                                     title: 'Reject leave request?',
-                                                    message: 'The request from {{ $leave->employee->full_name }} will be marked as rejected.',
+                                                    message: 'The request from ' + $el.dataset.employeeName + ' will be marked as rejected.',
                                                     confirmLabel: 'Reject request',
                                                 })"
                                             >

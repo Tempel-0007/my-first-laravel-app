@@ -8,6 +8,7 @@ use App\Http\Controllers\EmployeeController;
 use App\Http\Controllers\LeaveRequestController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\SettingsController;
+use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware('guest')->group(function (): void {
@@ -35,6 +36,11 @@ Route::middleware('auth')->group(function (): void {
     Route::post('leaves/{leave}/reject', [LeaveRequestController::class, 'reject'])->name('leaves.reject');
 
     Route::middleware('role:super_admin,hr_admin')->group(function (): void {
+        Route::get('users', [UserController::class, 'index'])->name('users.index');
+        Route::get('users/create', [UserController::class, 'create'])->name('users.create');
+        Route::post('users', [UserController::class, 'store'])->name('users.store');
+        Route::patch('users/{user}/status', [UserController::class, 'toggleStatus'])->name('users.status');
+
         Route::get('reports', [ReportController::class, 'index'])->name('reports.index');
         Route::get('reports/attendance/export', [ReportController::class, 'exportAttendance'])->name('reports.attendance.export');
         Route::get('reports/leaves/export', [ReportController::class, 'exportLeaves'])->name('reports.leaves.export');

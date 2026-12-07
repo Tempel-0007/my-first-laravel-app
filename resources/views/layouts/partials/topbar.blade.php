@@ -9,6 +9,7 @@
         'attendance' => ['label' => 'Attendance', 'url' => route('attendance.index')],
         'leaves' => ['label' => 'Leave management', 'url' => route('leaves.index')],
         'reports' => ['label' => 'Reports', 'url' => route('reports.index')],
+        'users' => ['label' => 'User accounts', 'url' => route('users.index')],
         'settings' => ['label' => 'Settings', 'url' => route('settings.index')],
         default => null,
     };

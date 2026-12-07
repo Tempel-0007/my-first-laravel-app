@@ -54,6 +54,12 @@
             'url' => route('reports.index'),
             'active' => request()->routeIs('reports.*'),
         ];
+        $items[] = [
+            'label' => 'User accounts',
+            'icon' => 'shield',
+            'url' => route('users.index'),
+            'active' => request()->routeIs('users.*'),
+        ];
     }
 
     $items[] = [

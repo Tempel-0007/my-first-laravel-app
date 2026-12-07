@@ -30,9 +30,10 @@
                 <form
                     method="POST"
                     action="{{ route('employees.destroy', $employee) }}"
+                    data-employee-name="{{ $employee->full_name }}"
                     @submit.prevent="$store.confirmDialog.ask($el, {
                         title: 'Delete employee?',
-                        message: 'This will permanently remove {{ $employee->full_name }} and their attendance and leave records.',
+                        message: 'This will permanently remove ' + $el.dataset.employeeName + ' and their attendance and leave records.',
                         confirmLabel: 'Delete employee',
                     })"
                 >
