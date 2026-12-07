@@ -75,7 +75,7 @@
     </div>
 
     <div class="mt-4 grid gap-4 lg:grid-cols-3">
-        <section class="card lg:col-span-2">
+        <section class="card chart-card lg:col-span-2">
             <div class="card-header">
                 <div>
                     <h2 class="card-title">Employee growth</h2>
@@ -140,7 +140,7 @@
             </div>
         </section>
 
-        <section class="card">
+        <section class="card chart-card">
             <div class="card-header">
                 <div>
                     <h2 class="card-title">Department distribution</h2>
