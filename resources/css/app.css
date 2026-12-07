@@ -1,0 +1,273 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../views/**/*.blade.php';
+
+@theme inline {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+
+    --color-canvas: var(--app-canvas);
+    --color-surface: var(--app-surface);
+    --color-surface-2: var(--app-surface-2);
+    --color-ink: var(--app-ink);
+    --color-muted: var(--app-muted);
+    --color-faint: var(--app-faint);
+    --color-line: var(--app-line);
+    --color-line-strong: var(--app-line-strong);
+    --color-accent: var(--app-accent);
+    --color-accent-hover: var(--app-accent-hover);
+    --color-accent-soft: var(--app-accent-soft);
+    --color-success: var(--app-success);
+    --color-success-soft: var(--app-success-soft);
+    --color-warning: var(--app-warning);
+    --color-warning-soft: var(--app-warning-soft);
+    --color-danger: var(--app-danger);
+    --color-danger-soft: var(--app-danger-soft);
+    --color-info: var(--app-info);
+    --color-info-soft: var(--app-info-soft);
+    --color-solid: var(--app-solid);
+    --color-solid-fg: var(--app-solid-fg);
+    --color-danger-solid: var(--app-danger-solid);
+    --color-danger-solid-fg: var(--app-danger-solid-fg);
+}
+
+:root {
+    --app-canvas: #f5f6f8;
+    --app-surface: #ffffff;
+    --app-surface-2: #f8f9fb;
+    --app-ink: #16181d;
+    --app-muted: #5f6672;
+    --app-faint: #8b929d;
+    --app-line: #e6e8ed;
+    --app-line-strong: #d4d8df;
+    --app-accent: #4f5bd5;
+    --app-accent-hover: #414cc2;
+    --app-accent-soft: #eef0fc;
+    --app-success: #0f7a5f;
+    --app-success-soft: #e8f6f0;
+    --app-warning: #946200;
+    --app-warning-soft: #fdf4e3;
+    --app-danger: #b42318;
+    --app-danger-soft: #fef3f2;
+    --app-info: #175cd3;
+    --app-info-soft: #eff4ff;
+    --app-solid: #171a1f;
+    --app-solid-fg: #ffffff;
+    --app-danger-solid: #b42318;
+    --app-danger-solid-fg: #ffffff;
+}
+
+.dark {
+    --app-canvas: #0d0f12;
+    --app-surface: #14171c;
+    --app-surface-2: #191d23;
+    --app-ink: #e9ebef;
+    --app-muted: #9aa1ad;
+    --app-faint: #727a86;
+    --app-line: #252a32;
+    --app-line-strong: #343b45;
+    --app-accent: #8f97f5;
+    --app-accent-hover: #a5acf8;
+    --app-accent-soft: #1d2140;
+    --app-success: #5ecfa3;
+    --app-success-soft: #102a22;
+    --app-warning: #e0b04c;
+    --app-warning-soft: #2b2212;
+    --app-danger: #f08a80;
+    --app-danger-soft: #2c1715;
+    --app-info: #85aef7;
+    --app-info-soft: #141f33;
+    --app-solid: #e9ebef;
+    --app-solid-fg: #101215;
+    --app-danger-solid: #c53a2f;
+    --app-danger-solid-fg: #ffffff;
+}
+
+@layer base {
+    html {
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+        @apply bg-canvas text-ink;
+        font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+    }
+
+    ::selection {
+        background: color-mix(in oklab, var(--app-accent) 22%, transparent);
+    }
+
+    [x-cloak] {
+        display: none !important;
+    }
+
+    .dark input[type='date'],
+    .dark input[type='month'],
+    .dark input[type='time'],
+    .dark input[type='file'] {
+        color-scheme: dark;
+    }
+}
+
+@layer components {
+    .card {
+        @apply rounded-xl border border-line bg-surface shadow-xs;
+    }
+
+    .card-header {
+        @apply flex items-center justify-between gap-3 border-b border-line px-5 py-4;
+    }
+
+    .card-title {
+        @apply text-sm font-semibold text-ink;
+    }
+
+    .card-subtitle {
+        @apply mt-0.5 text-xs text-muted;
+    }
+
+    .btn {
+        @apply inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-transparent px-3.5 py-2 text-sm font-medium whitespace-nowrap transition duration-150 focus-visible:ring-2 focus-visible:ring-accent/40 focus-visible:ring-offset-2 focus-visible:ring-offset-canvas focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50;
+    }
+
+    .btn-primary {
+        @apply bg-solid text-solid-fg hover:opacity-90;
+    }
+
+    .btn-secondary {
+        @apply border-line bg-surface text-ink shadow-xs hover:bg-surface-2;
+    }
+
+    .btn-ghost {
+        @apply text-muted hover:bg-surface-2 hover:text-ink;
+    }
+
+    .btn-danger {
+        @apply bg-danger-solid text-danger-solid-fg hover:opacity-90;
+    }
+
+    .btn-sm {
+        @apply gap-1 px-2.5 py-1.5 text-xs;
+    }
+
+    .btn-icon {
+        @apply h-8 w-8 rounded-lg p-0;
+    }
+
+    .input {
+        @apply block w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm text-ink shadow-xs transition placeholder:text-faint focus:border-accent/60 focus:ring-2 focus:ring-accent/15 focus:outline-none;
+    }
+
+    .input-lg {
+        @apply px-3.5 py-2.5;
+    }
+
+    .label {
+        @apply mb-1.5 block text-xs font-medium text-muted;
+    }
+
+    .hint {
+        @apply mt-1.5 text-xs text-faint;
+    }
+
+    .error-text {
+        @apply mt-1.5 flex items-center gap-1 text-xs font-medium text-danger;
+    }
+
+    .badge {
+        @apply inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] leading-5 font-medium whitespace-nowrap;
+    }
+
+    .badge-success {
+        @apply bg-success-soft text-success;
+    }
+
+    .badge-warning {
+        @apply bg-warning-soft text-warning;
+    }
+
+    .badge-danger {
+        @apply bg-danger-soft text-danger;
+    }
+
+    .badge-info {
+        @apply bg-info-soft text-info;
+    }
+
+    .badge-neutral {
+        @apply bg-surface-2 text-muted ring-1 ring-line ring-inset;
+    }
+
+    .table {
+        @apply w-full border-collapse text-left text-sm;
+    }
+
+    .table thead th {
+        @apply border-b border-line bg-surface-2/70 px-4 py-2.5 text-[11px] font-semibold tracking-wider whitespace-nowrap text-faint uppercase;
+    }
+
+    .table tbody td {
+        @apply border-b border-line/80 px-4 py-3 align-middle text-sm text-ink;
+    }
+
+    .table tbody tr:last-child td {
+        @apply border-b-0;
+    }
+
+    .table tbody tr {
+        @apply transition-colors duration-100 hover:bg-surface-2/60;
+    }
+
+    .nav-link {
+        @apply flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-muted transition-colors duration-150 hover:bg-surface-2 hover:text-ink;
+    }
+
+    .nav-link-active {
+        @apply bg-surface-2 text-ink shadow-xs;
+    }
+
+    .nav-icon {
+        @apply h-[18px] w-[18px] shrink-0 text-faint transition-colors group-hover:text-ink;
+    }
+
+    .nav-link-active .nav-icon {
+        @apply text-accent;
+    }
+
+    .stat-card {
+        @apply rounded-xl border border-line bg-surface p-5 shadow-xs transition-shadow duration-200 hover:shadow-sm;
+    }
+
+    .section-title {
+        @apply text-sm font-semibold text-ink;
+    }
+
+    .divider {
+        @apply border-t border-line;
+    }
+
+    .link {
+        @apply font-medium text-accent underline-offset-4 transition hover:text-accent-hover hover:underline;
+    }
+
+    .icon-btn {
+        @apply inline-flex h-9 w-9 items-center justify-center rounded-lg text-muted transition-colors hover:bg-surface-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-accent/40 focus-visible:outline-none;
+    }
+
+    .dropdown-panel {
+        @apply absolute right-0 z-40 mt-2 w-72 overflow-hidden rounded-xl border border-line bg-surface shadow-lg;
+    }
+
+    .empty-state {
+        @apply flex flex-col items-center justify-center px-6 py-14 text-center;
+    }
+
+    .empty-state-icon {
+        @apply mb-4 flex h-11 w-11 items-center justify-center rounded-xl border border-line bg-surface-2 text-faint;
+    }
+}
