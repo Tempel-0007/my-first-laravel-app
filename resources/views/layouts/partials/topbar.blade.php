@@ -106,7 +106,7 @@
                 </div>
 
                 @forelse ($notifications ?? [] as $leave)
-                    <a href="{{ route('leaves.show', $leave) }}" class="flex items-start gap-3 border-b border-line/70 px-4 py-3 transition-colors last:border-0 hover:bg-surface-2">
+                    <a href="{{ route('leaves.show', $leave) }}" class="list-item flex items-start gap-3 border-b border-line/70 px-4 py-3 transition-colors last:border-0 hover:bg-surface-2">
                         <x-avatar :name="$leave->employee->full_name" size="xs" class="mt-0.5" />
                         <div class="min-w-0 flex-1">
                             <p class="truncate text-xs font-medium text-ink">{{ $leave->employee->full_name }}</p>

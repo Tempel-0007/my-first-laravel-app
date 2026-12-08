@@ -192,7 +192,7 @@
             </div>
 
             @forelse ($recentEmployees as $employee)
-                <a href="{{ route('employees.show', $employee) }}" class="flex items-center gap-3 border-b border-line/70 px-5 py-3 transition-colors last:border-0 hover:bg-surface-2/60">
+                <a href="{{ route('employees.show', $employee) }}" class="list-item flex items-center gap-3 border-b border-line/70 px-5 py-3 transition-colors last:border-0 hover:bg-surface-2/60">
                     <x-avatar :name="$employee->full_name" :src="$employee->photo_url ?: null" size="md" />
                     <div class="min-w-0 flex-1">
                         <p class="truncate text-xs font-medium text-ink">{{ $employee->full_name }}</p>
@@ -228,7 +228,7 @@
 
             <div class="p-2">
                 @forelse ($birthdays as $birthday)
-                    <a href="{{ route('employees.show', $birthday['employee']) }}" class="flex items-center gap-3 rounded-lg px-3 py-2.5 transition-colors hover:bg-surface-2">
+                    <a href="{{ route('employees.show', $birthday['employee']) }}" class="list-item flex items-center gap-3 rounded-lg px-3 py-2.5 transition-colors hover:bg-surface-2">
                         <x-avatar :name="$birthday['employee']->full_name" :src="$birthday['employee']->photo_url ?: null" size="sm" />
                         <div class="min-w-0 flex-1">
                             <p class="truncate text-xs font-medium text-ink">{{ $birthday['employee']->full_name }}</p>
@@ -263,7 +263,7 @@
         </div>
 
         @forelse ($recentActivity as $leave)
-            <a href="{{ route('leaves.show', $leave) }}" class="flex items-center gap-3 border-b border-line/70 px-5 py-3 transition-colors last:border-0 hover:bg-surface-2/60">
+            <a href="{{ route('leaves.show', $leave) }}" class="list-item flex items-center gap-3 border-b border-line/70 px-5 py-3 transition-colors last:border-0 hover:bg-surface-2/60">
                 <x-avatar :name="$leave->employee->full_name" size="sm" />
                 <div class="min-w-0 flex-1">
                     <p class="text-xs text-ink">

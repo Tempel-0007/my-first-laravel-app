@@ -154,7 +154,7 @@
                 </div>
 
                 @forelse ($recentAttendance as $record)
-                    <div class="flex items-center gap-3 border-b border-line/70 px-5 py-3 last:border-0">
+                    <div class="list-item flex items-center gap-3 border-b border-line/70 px-5 py-3 last:border-0">
                         <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-line bg-surface-2 text-faint">
                             <x-icon name="calendar" class="h-3.5 w-3.5" />
                         </div>
@@ -187,7 +187,7 @@
                 </div>
 
                 @forelse ($recentLeaves as $leave)
-                    <a href="{{ route('leaves.show', $leave) }}" class="flex items-center gap-3 border-b border-line/70 px-5 py-3 transition-colors last:border-0 hover:bg-surface-2/60">
+                    <a href="{{ route('leaves.show', $leave) }}" class="list-item flex items-center gap-3 border-b border-line/70 px-5 py-3 transition-colors last:border-0 hover:bg-surface-2/60">
                         <div class="min-w-0 flex-1">
                             <p class="text-xs font-medium text-ink">{{ $leave->leave_type->label() }}</p>
                             <p class="mt-0.5 text-[11px] text-muted">
