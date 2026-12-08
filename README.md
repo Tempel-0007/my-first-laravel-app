@@ -7,6 +7,72 @@
 <a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
 </p>
 
+## Running with Docker
+
+The repository ships a production-style stack: nginx, PHP-FPM, a database queue worker, and MySQL 8.4.
+
+### Prerequisites
+
+- Docker Engine 24+ with Compose v2 (`docker compose version`)
+
+### Configure `.env`
+
+The Compose file reads its values from `.env` in the project root. At minimum, set:
+
+```dotenv
+APP_KEY=base64:...
+MYSQL_APP_PASSWORD=choose-a-strong-password
+MYSQL_ROOT_PASSWORD=choose-another-strong-password
+```
+
+| Variable | Required | Default | Purpose |
+| --- | --- | --- | --- |
+| `APP_KEY` | yes | — | Laravel encryption key; generate with `php artisan key:generate` or `docker run --rm php:8.4-cli php -r "echo 'base64:'.base64_encode(random_bytes(32));"` |
+| `MYSQL_APP_PASSWORD` | yes | — | Password for the application database user |
+| `MYSQL_ROOT_PASSWORD` | yes | — | MySQL root password, used for the container healthcheck |
+| `MYSQL_APP_USER` | no | `laravel` | Application database user |
+| `DB_DATABASE` | no | `employee_management` | Database name created on first boot |
+| `HTTP_PORT` | no | `8080` | Host port nginx is published on |
+| `APP_URL` | no | `http://localhost:8080` | Public URL used for generated links |
+
+`DB_CONNECTION`, `DB_HOST`, `DB_PORT`, and the session/cache/queue drivers are set by Compose and do not need to be changed for the containers.
+
+### Start the stack
+
+```sh
+cp .env.example .env   # first time only, then fill in the required values above
+docker compose up -d --build
+```
+
+The app is served at <http://localhost:8080>. On startup the `app` container creates the `public/storage` link and runs `php artisan migrate --force`, then reports healthy; the `worker` container skips migrations and starts `php artisan queue:work` only after that, so it never races an empty schema. nginx also waits for the app to be ready.
+
+### Seed demo data
+
+A fresh database has no users, so seed the demo accounts before signing in:
+
+```sh
+docker compose exec app php artisan db:seed --force
+```
+
+Demo logins (all use the password `password`): `admin@northwind.test` (super admin), `hr@northwind.test` (HR admin), `maya@northwind.test` (employee).
+
+### Day-to-day commands
+
+```sh
+docker compose ps                              # service status
+docker compose logs -f app worker              # follow application and queue logs
+docker compose exec app php artisan <command>  # run any Artisan command
+docker compose restart worker                  # reload queue workers after a deploy
+docker compose down                            # stop, keep database and uploads
+docker compose down -v                         # stop and delete database and uploads
+```
+
+### Data and rebuilds
+
+- `mysql_data` holds the MySQL data directory and `storage_public` holds uploaded employee photos; both survive `docker compose down` and image rebuilds.
+- Frontend assets are compiled into the image during `docker compose build`, so rerun `docker compose up -d --build` after changing CSS or JavaScript.
+- The app container runs as `www-data` and logs to stdout/stderr (`docker compose logs app`).
+
 ## About Laravel
 
 Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
